@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cơ thể và thực phẩm</title>
+<meta name="claude:search" content="Bản đồ cơ thể người 3D tương tác bằng tiếng Việt. Xoay mô hình giải phẫu, bấm vào 16 bộ phận để xem chất dinh dưỡng, thực phẩm và mức bằng chứng, hoặc chọn một món ăn để xem nó liên quan tới đâu. Nền tím cà tím, cơ thể trong suốt kiểu X-quang. Interactive 3D human body anatomy atlas, nutrition and food explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2b1024;--deep:#210b1b;--pan:#3a1a31;--line:#6a3f5e;--ink:#fff3ea;--mut:#dcbccb;--acc:#f6bd3a;--pink:#f0708f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Phudu,"Be Vietnam Pro",system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}a{color:var(--acc)}
+p{margin:0;max-width:66ch}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);height:100vh;height:100dvh;min-height:620px;max-height:1000px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#5c2a4e,#2b1024 72%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#head{position:absolute;left:24px;top:20px;pointer-events:none;z-index:2}
+#head h1{font-size:clamp(28px,3.2vw,44px);max-width:6.4em}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires line{stroke:var(--mut);stroke-opacity:.35}#wires circle{fill:var(--mut)}
+#wires .on{stroke:var(--acc);stroke-opacity:1;stroke-width:2}#wires circle.on{fill:var(--acc)}
+.call{position:absolute;top:128px;bottom:74px;display:flex;flex-direction:column;justify-content:space-around;z-index:1;pointer-events:none}
+.call.l{left:16px;align-items:flex-start}.call.r{right:16px;align-items:flex-end}
+.call button,#chips button{pointer-events:auto;min-height:44px;padding:0 12px;border-radius:22px;font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s}
+.call button:hover{background:#ffffff1c}
+.call .on,#chips .on{background:var(--acc);color:#2b1024;font-weight:600}
+.call .hit,#chips .hit{box-shadow:inset 0 0 0 2px var(--acc)}
+#tools{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:8px;z-index:2}
+#tools button{min-width:44px;height:44px;padding:0 14px;border-radius:22px;background:#210b1bcc;font-size:15px;font-weight:500}
+#tools button:hover{background:#4a2340}#tools svg{display:block;width:20px;height:20px}
+#load{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(260px,70%);text-align:center;color:var(--mut)}
+#load i{display:block;height:6px;border-radius:3px;background:#ffffff22;margin-top:12px;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--acc)}
+#chips{display:none}
+#side{background:var(--pan);display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:grid;grid-template-columns:1fr 1fr;flex:none;background:var(--deep)}
+#tabs button{height:56px;font-weight:600;color:var(--mut)}#tabs [aria-selected=true]{background:var(--pan);color:var(--ink)}
+#body{overflow-y:auto;padding:24px 24px 28px;flex:1}
+@media(max-width:940px){
+#app{display:block;height:auto;max-height:none;min-height:0}#stage{height:min(74vh,640px);min-height:440px}
+#body{overflow:visible}}
+@media(max-width:620px){.call{display:none}#wires .off{display:none}#head{left:16px;top:14px}#head h1{font-size:24px;max-width:4em}#stage{height:58vh}
+#chips{display:flex;overflow-x:auto;gap:4px;padding:8px 12px;background:var(--deep)}#chips button{flex:none}#body{padding:20px 16px 28px}}
+</style>
+<main id="app">
+<section id="stage" aria-label="Mô hình cơ thể người 3D">
+<div id="head"><h1>Cơ thể và thực phẩm</h1></div>
+<svg id="wires" aria-hidden="true"></svg>
+<nav class="call l" aria-label="Bộ phận, cột trái"></nav><nav class="call r" aria-label="Bộ phận, cột phải"></nav>
+<div id="load" role="status"><span>Đang tải mô hình giải phẫu</span><i><b></b></i></div>
+<div id="tools"><button id="zout" aria-label="Thu nhỏ"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10h12"/></svg></button><button id="reset">Toàn thân</button><button id="flip">Xoay sau</button><button id="zin" aria-label="Phóng to"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10h12M10 4v12"/></svg></button></div>
+</section>
+<nav id="chips" aria-label="Bộ phận"></nav>
+<style>
+#body h2{font-size:clamp(30px,3vw,40px)}.role{color:var(--mut);margin-top:4px}
+.nut{list-style:none;margin:20px 0 0;padding:0}.nut li{padding:14px 0 16px;border-top:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top strong{font-size:17px;font-weight:600}
+.lv{flex:none;display:flex;gap:3px;align-items:flex-end;font-size:13px;color:var(--mut)}.lv span{margin-right:6px}
+.lv i{width:6px;border-radius:2px;background:#ffffff2b;height:7px}.lv i:nth-of-type(2){height:11px}.lv i:nth-of-type(3){height:15px}.lv i.k{background:var(--acc)}
+.nut p{color:var(--mut);font-size:15px}
+.fs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.f{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px 4px 8px;border-radius:22px;background:#522a47;font-size:15px;text-align:left}
+.f:hover{background:#6a3a5d}.f svg{width:26px;height:26px;flex:none}.f.on{background:var(--acc);color:#2b1024}
+.note{background:var(--deep);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.nav button{min-height:44px;font-weight:600;color:var(--acc);text-align:left}
+#q{width:100%;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--deep);padding:0 18px;font-size:16px}#q::placeholder{color:var(--mut)}
+.grp{margin-top:20px}.grp h3{font-size:18px;font-weight:600}
+#pick{background:var(--deep);border-radius:14px;padding:16px;margin-top:16px}#pick h3{font-size:26px;display:flex;gap:10px;align-items:center}#pick h3 svg{width:40px;height:40px;flex:none}
+#pick ul{list-style:none;padding:0;margin:10px 0 0}#pick li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;min-height:44px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#pick small{display:block;font-size:14px;color:var(--mut)}#pick li button:hover b{color:var(--acc)}
+.start{margin-top:18px}
+</style>
+<section id="side">
+<div id="tabs" role="tablist"><button role="tab" id="t-part" aria-selected="true" aria-controls="body">Theo bộ phận</button><button role="tab" id="t-food" aria-selected="false" aria-controls="body">Theo món ăn</button></div>
+<div id="body" role="tabpanel" tabindex="-1"></div>
+</section>
+</main>
+<style>
+.band{padding:clamp(36px,5vw,72px) max(24px,calc((100vw - 1240px)/2))}
+.band h2{font-size:clamp(30px,3.6vw,46px)}
+#plate{background:var(--acc);color:#2b1024}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.big b{display:block;font:700 clamp(40px,5.4vw,70px)/1 Phudu,"Be Vietnam Pro",sans-serif}.big span{display:block;margin-top:8px;font-weight:500}
+#ev .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+#ev .lv{margin-bottom:10px;transform-origin:0 100%;scale:1.8;width:max-content;height:16px}#ev h3{font-size:22px}#ev p{color:var(--mut);margin-top:4px}
+#ask{background:var(--deep)}#ask .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}#ask ul{padding-left:20px;margin:16px 0 0}#ask li{margin:6px 0}
+#ask .cr{color:var(--mut);font-size:14px;margin-top:28px;max-width:none}#ask h2{font-size:clamp(26px,2.8vw,34px)}
+@media(max-width:760px){.big{grid-template-columns:1fr 1fr}#ev .row,#ask .two{grid-template-columns:1fr}.band{padding-inline:16px}}
+</style>
+<section class="band" id="plate"><h2>Cả bữa ăn quan trọng hơn từng món</h2>
+<div class="big"><div><b>400 g</b><span>rau và trái cây trở lên mỗi ngày, từ 10 tuổi</span></div><div><b>&lt; 5 g</b><span>muối mỗi ngày, khoảng một thìa cà phê</span></div><div><b>&lt; 10%</b><span>năng lượng từ đường tự do, dưới 5% càng tốt</span></div><div><b>&lt; 10%</b><span>năng lượng từ chất béo bão hoà</span></div></div>
+<p style="margin-top:24px;font-size:14px">Theo khuyến nghị của WHO về chế độ ăn lành mạnh.</p></section>
+<section class="band" id="ev"><h2>Ba mức bằng chứng</h2><div class="row" id="evr"></div>
+<p style="margin-top:28px">Mức này do trang tự xếp để dễ đọc, chấm mối liên hệ giữa chất và bộ phận. Nó không có nghĩa món ăn chữa được bệnh, cũng không có nghĩa món đó tốt nhất. Danh sách vẫn chưa đầy đủ.</p></section>
+<section class="band" id="ask"><div class="two"><div><h2>Nên hỏi bác sĩ trước khi đổi cách ăn</h2><ul><li>Mang thai hoặc cho con bú</li><li>Bệnh thận, tiểu đường, bệnh tuyến giáp</li><li>Đang dùng thuốc chống đông máu</li><li>Dị ứng lạc, hải sản, trứng, sữa hoặc đậu nành</li><li>Trẻ dưới 5 tuổi: không cho ăn hạt nguyên, dễ hóc</li></ul></div>
+<div><h2>Nguồn tham khảo</h2><ul><li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO: Chế độ ăn lành mạnh</a></li><li><a href="https://ods.od.nih.gov/factsheets/list-VitaminsMinerals/">NIH ODS: Vitamin và khoáng chất</a></li><li><a href="https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition">NIDDK: Ăn uống và sỏi thận</a></li><li><a href="https://www.health.harvard.edu/mind-and-mood/can-you-eat-your-way-to-brain-health">Harvard Health: Ăn uống và não</a></li></ul></div></div>
+<p class="cr">Mô hình 3D: BodyParts3D, © The Database Center for Life Science, giấy phép <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 Japan</a>. Đã rút gọn lưới và làm mịn bề mặt da; tuyến giáp và móng được dựng thêm. Lưới sau chỉnh sửa dùng cùng giấy phép. Trang chỉ để tham khảo, không thay lời khuyên y tế.</p></section>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="app.js"></script>
+</body></html>
